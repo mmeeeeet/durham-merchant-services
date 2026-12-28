@@ -115,7 +115,7 @@
   .card .ic{width:44px;height:44px;border-radius:11px;background:var(--mist);display:grid;place-items:center;margin-bottom:14px}
   .card .ic svg{width:23px;height:23px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .card h3{font-size:1.06rem;font-weight:700;margin-bottom:8px}
-  .card p{font-size:.93rem}
+  .card p{font-size:.94rem;color:#2f4359}
   .card .spec{margin-top:12px;font-size:.85rem;font-weight:700;color:var(--green)}
 
   /* Steps */
@@ -123,7 +123,7 @@
   .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
   .step .num{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
   .step h3{font-size:1.05rem;margin-bottom:7px}
-  .step p{font-size:.93rem}
+  .step p{font-size:.94rem;color:#2f4359}
 
   /* Who */
   .who{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
@@ -170,8 +170,9 @@
   .sticky-call .c2{background:var(--mist);color:var(--ink);border:1px solid var(--line)}
   @media(max-width:760px){.sticky-call{display:flex} .header-call .txt{display:none}}
 
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
+  .reveal{opacity:1}
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+  .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
 
   /* Style pass — motion, texture, tactile */
@@ -204,7 +205,7 @@
   .math .big em{color:#bff0d6}
   .math p{color:#dcf0e3}
   .card{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
-  .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(10,37,64,.16);border-color:#bcd8c6}
+  .card:hover{transform:translateY(-8px);box-shadow:0 24px 44px rgba(10,37,64,.18);border-color:#9fc9ae}
   .step{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
   .step:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,37,64,.09)}
   .btn{transition:transform .15s ease,background .2s ease}
@@ -215,6 +216,7 @@
 </style>
 </head>
 <body>
+<script>document.body.classList.add('js');</script>
 <div class="progress" aria-hidden="true"></div>
 
 <header>
@@ -443,7 +445,7 @@
   }
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12});
+  }, {threshold:.05, rootMargin:'0px 0px 12% 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   var scene = document.querySelector('.receipt-scene'), card = document.getElementById('receiptCard');
   if (scene && card && matchMedia('(pointer:fine)').matches && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
