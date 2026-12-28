@@ -80,7 +80,7 @@
   /* Hero */
   .hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 78%);color:#dbe6f2;position:relative;overflow:hidden}
   .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(46,160,90,.35),transparent 65%)}
-  .hero-in{padding:64px 0 56px;position:relative;z-index:1;max-width:720px}
+  .hero-in{padding:72px 0 64px;position:relative;z-index:1}
   .eyebrow{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#cfe3d6;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:20px}
   .hero h1{color:#fff;font-size:clamp(2rem,5.6vw,3.3rem);font-weight:900}
   .hero h1 .rate{color:#5fd598}
@@ -173,9 +173,51 @@
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
+
+  /* Style pass — motion, texture, tactile */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%;z-index:80}
+  @supports (animation-timeline: scroll()){
+    .progress{animation:prog linear both;animation-timeline:scroll()}
+    .reveal{opacity:1;transform:none;transition:none;animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+  @keyframes prog{to{transform:scaleX(1)}}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion: reduce){
+    .progress{animation:none}
+    .reveal{animation:none}
+  }
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:22px 22px;pointer-events:none}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;max-width:1080px}
+  @media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:40px}}
+  .receipt-scene{perspective:900px;animation:fadeUp .8s ease .15s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.receipt-scene{animation:none}}
+  .receipt{background:#fff;color:var(--text);border-radius:10px 10px 0 0;padding:24px 24px 20px;transform:rotate(-2deg);box-shadow:0 30px 60px rgba(3,16,32,.45),0 4px 14px rgba(3,16,32,.3);position:relative;font-size:.95rem;transition:transform .35s ease;will-change:transform}
+  .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:radial-gradient(circle at 50% 0,transparent 6px,#fff 6.5px);background-size:14px 9px;background-repeat:repeat-x}
+  .receipt-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+  .receipt-title{font-weight:800;color:var(--ink);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+  .stamp{border:2px solid var(--green);color:var(--green);font-weight:800;font-size:.68rem;letter-spacing:.14em;padding:3px 8px;border-radius:6px;transform:rotate(3deg);text-transform:uppercase}
+  .rrow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dotted var(--line)}
+  .rrow b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rrow.total{border-bottom:0;border-top:2px dashed var(--line);margin-top:6px;padding-top:12px;font-weight:800;color:var(--ink)}
+  .rrow.total b{color:var(--green);font-size:1.18rem}
+  .receipt-note{font-size:.82rem;color:var(--muted);margin-top:12px}
+  .math{background:linear-gradient(150deg,var(--ink) 0%,var(--ink-2) 100%);border:0;color:#c3d4e4}
+  .math .big{color:#fff;font-variant-numeric:tabular-nums}
+  .math .big em{color:#5fd598}
+  .math p{color:#c3d4e4}
+  .card{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
+  .card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(10,37,64,.13)}
+  .step{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
+  .step:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,37,64,.09)}
+  .btn{transition:transform .15s ease,background .2s ease}
+  .btn:active{transform:scale(.97)}
+  .header-call{transition:background .2s ease,transform .15s ease}
+  .header-call:active{transform:scale(.97)}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header>
   <div class="wrap header-in">
@@ -195,6 +237,7 @@
   <!-- HERO -->
   <div class="hero">
     <div class="wrap hero-in">
+    <div class="hero-copy">
       <span class="eyebrow">For independent shops in Durham Region</span>
       <h1>Most shops pay 1.9–2.4% on every card sale.<br>Our rates start at <span class="rate">1.4%.</span></h1>
       <p class="lede">Send us one recent statement and we’ll check it for free — line by line, against what you should be paying.</p>
@@ -210,6 +253,19 @@
         <span>1.4–1.5% credit · $0.04 debit</span>
         <span>Rate in writing before you sign</span>
         <span>Local, Durham-based</span>
+      </div>
+    </div>
+    <div class="receipt-scene">
+      <div class="receipt" id="receiptCard">
+        <div class="receipt-head">
+          <span class="receipt-title">Statement check</span>
+          <span class="stamp">Example</span>
+        </div>
+        <div class="rrow"><span>Card sales / month</span><b>$40,000</b></div>
+        <div class="rrow"><span>Fees at 2.2%</span><b>$880</b></div>
+        <div class="rrow"><span>Fees at 1.4%</span><b>$560</b></div>
+        <div class="rrow total"><span>Difference</span><b>$320/mo</b></div>
+        <p class="receipt-note">An example, not a quote. Yours starts with one statement — the check is free.</p>
       </div>
     </div>
   </div>
@@ -391,6 +447,15 @@
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var scene = document.querySelector('.receipt-scene'), card = document.getElementById('receiptCard');
+  if (scene && card && matchMedia('(pointer:fine)').matches && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    scene.addEventListener('pointermove', function(e){
+      var r = scene.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = 'rotate(-2deg) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 7) + 'deg)';
+    });
+    scene.addEventListener('pointerleave', function(){ card.style.transform = 'rotate(-2deg)'; });
+  }
 </script>
 </body>
 </html>
