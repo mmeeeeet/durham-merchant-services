@@ -178,7 +178,6 @@
   .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%;z-index:80}
   @supports (animation-timeline: scroll()){
     .progress{animation:prog linear both;animation-timeline:scroll()}
-    .reveal{opacity:1;transform:none;transition:none;animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
   }
   @keyframes prog{to{transform:scaleX(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -189,9 +188,7 @@
   .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:22px 22px;pointer-events:none}
   .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;max-width:1080px}
   @media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:40px}}
-  .receipt-scene{perspective:900px;animation:fadeUp .8s ease .15s both}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion: reduce){.receipt-scene{animation:none}}
+  .receipt-scene{perspective:900px}
   .receipt{background:#fff;color:var(--text);border-radius:10px 10px 0 0;padding:24px 24px 20px;transform:rotate(-2deg);box-shadow:0 30px 60px rgba(3,16,32,.45),0 4px 14px rgba(3,16,32,.3);position:relative;font-size:.95rem;transition:transform .35s ease;will-change:transform}
   .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:radial-gradient(circle at 50% 0,transparent 6px,#fff 6.5px);background-size:14px 9px;background-repeat:repeat-x}
   .receipt-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
@@ -202,18 +199,19 @@
   .rrow.total{border-bottom:0;border-top:2px dashed var(--line);margin-top:6px;padding-top:12px;font-weight:800;color:var(--ink)}
   .rrow.total b{color:var(--green);font-size:1.18rem}
   .receipt-note{font-size:.82rem;color:var(--muted);margin-top:12px}
-  .math{background:linear-gradient(150deg,var(--ink) 0%,var(--ink-2) 100%);border:0;color:#c3d4e4}
+  .math{background:linear-gradient(150deg,var(--green-dark) 0%,var(--green) 100%);border:0;color:#dcf0e3}
   .math .big{color:#fff;font-variant-numeric:tabular-nums}
-  .math .big em{color:#5fd598}
-  .math p{color:#c3d4e4}
+  .math .big em{color:#bff0d6}
+  .math p{color:#dcf0e3}
   .card{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
-  .card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(10,37,64,.13)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(10,37,64,.16);border-color:#bcd8c6}
   .step{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
   .step:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,37,64,.09)}
   .btn{transition:transform .15s ease,background .2s ease}
   .btn:active{transform:scale(.97)}
   .header-call{transition:background .2s ease,transform .15s ease}
   .header-call:active{transform:scale(.97)}
+  @media(max-width:480px){.brand small{display:none} .brand{font-size:.95rem}}
 </style>
 </head>
 <body>
