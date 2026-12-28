@@ -31,8 +31,8 @@ Do it signed in at **google.com/business** (or search "Google Business Profile" 
 ## 4. Services (add each one under the Services tab)
 Add these exact service names, with the short descriptions:
 
-1. **Card terminals & POS systems** — "Clover, Square, Moneris, Elavon and Global Payments terminals and POS. 1.4–1.5% credit, $0.04 debit, rate locked."
-2. **Free statement check** — "Send one processing statement — we show your real effective rate and what you'd pay at 1.4%. If we can't beat it, we'll tell you you're good."
+1. **Card terminals & POS systems** — "Clover, Square, Moneris, Elavon and Global Payments terminals and POS. 1.4–1.5% credit, $0.04 debit, rate in writing."
+2. **Free statement check** — "Send one processing statement — we show your real effective rate and what you'd pay with us."
 3. **Business internet** — "Business internet sized for your shop — terminals, POS, cameras and guest Wi-Fi."
 4. **Business phone & VoIP** — "VoIP business phone lines. Keep your existing number."
 5. **Business mobile lines** — "Business mobile plans for owners and staff."
@@ -40,7 +40,7 @@ Add these exact service names, with the short descriptions:
 Skip the price fields on services unless Google forces one — the statement check is what sets the real price.
 
 ## 5. Business description (paste this)
-> Durham Merchant Services helps independent shops in Durham Region pay less on every card sale. Most shops pay 1.9–2.4% to their processor — our rate runs 1.4% (1.4–1.5% credit, $0.04 debit, locked in writing). Send one statement for a free check: if we can't beat your rate, we'll tell you you're good. We also set up business internet, VoIP phone lines and mobile plans. Local, independent, and built for owner-run restaurants, bakeries, cafés, groceries and retail in Oshawa, Whitby, Ajax, Pickering and Clarington.
+> Durham Merchant Services helps independent shops in Durham Region pay less on every card sale. Most shops pay 1.9–2.4% to their processor — our rates start at 1.4% (1.4–1.5% credit, $0.04 debit, set in writing before you sign). Send one statement for a free check. We also set up business internet, VoIP phone lines and mobile plans. Local, independent, and built for owner-run restaurants, bakeries, cafés, groceries and retail in Oshawa, Whitby, Ajax, Pickering and Clarington.
 
 ## 6. Attributes & extras
 - **Opening date:** skip it (or the month you started selling).
