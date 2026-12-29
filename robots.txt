@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mmeeeeet.github.io/durham-merchant-services/sitemap.xml
