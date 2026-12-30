@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://durhammerchant.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,215 +48,156 @@
 </script>
 <style>
   :root{
-    --ink:#0a2540;
-    --ink-2:#123a63;
-    --green:#177245;
-    --green-dark:#0f5a34;
-    --green-soft:#e8f4ec;
-    --paper:#ffffff;
-    --mist:#f4f7fa;
-    --line:#dce5ee;
-    --text:#33475c;
-    --muted:#68798c;
-    --radius:16px;
-    --shadow:0 18px 40px rgba(10,37,64,.12);
+    --bg:#fbfbfd;
+    --ink:#1d1d1f;
+    --text:#333336;
+    --muted:#6e6e73;
+    --line:#e3e3e8;
+    --line-dark:#d2d2d7;
+    --accent:#0f5a34;
+    --accent-dark:#0a4527;
+    --soft:#f5f5f7;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{overflow-x:hidden}
   img,svg{max-width:100%}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em}
-  a{color:var(--green);text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{color:var(--ink);font-weight:700;line-height:1.12;letter-spacing:-.022em}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+  ::selection{background:#cfe7d8;color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
-  .brand .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#10334f,#081c30);color:#fff;display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-  .brand .mark svg{width:21px;height:21px}
-  .brand small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
-  .header-call{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:999px;white-space:nowrap}
-  .header-call:hover{background:var(--green-dark)}
+  header{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:1rem;letter-spacing:-.01em}
+  .brand .mark{display:grid;place-items:center;flex:none;color:var(--accent)}
+  .brand .mark svg{width:24px;height:24px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;margin-top:1px}
+  .header-call{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;font-weight:600;font-size:.9rem;padding:9px 17px;border-radius:980px;white-space:nowrap;transition:background .2s ease}
+  .header-call:hover{background:var(--accent-dark)}
+  .header-call svg{flex:none}
 
   /* Hero */
-  .hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 78%);color:#dbe6f2;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(46,160,90,.35),transparent 65%)}
-  .hero-in{padding:72px 0 64px;position:relative;z-index:1}
-  .eyebrow{display:block;color:#8fd0ab;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
-  .hero h1{color:#fff;font-size:clamp(1.9rem,5.2vw,3rem);font-weight:900}
-  .hero h1 .rate{color:#5fd598}
-  .hero p.lede{font-size:clamp(1.02rem,2.4vw,1.2rem);margin:22px 0 28px;color:#e7eff7}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:1rem;padding:14px 24px;border-radius:12px;border:0;cursor:pointer}
-  .btn-call{background:var(--green);color:#fff}
-  .btn-call:hover{background:var(--green-dark)}
-  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
-  .btn-ghost:hover{background:rgba(255,255,255,.16)}
-  .hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:.9rem;color:#c3d4e4;justify-content:center}
-  .hero-copy{text-align:center}
-  .hero-copy .lede{margin-left:auto;margin-right:auto}
-  .hero-points span::before{content:"✓";color:#5fd598;font-weight:800;margin-right:7px}
+  .hero{text-align:center;padding:104px 0 92px}
+  .eyebrow{display:block;color:var(--accent);font-size:.95rem;font-weight:600;margin-bottom:20px}
+  .hero h1{font-size:clamp(2.35rem,6vw,3.9rem);line-height:1.07;letter-spacing:-.028em;max-width:820px;margin:0 auto}
+  .hero h1 .rate{color:var(--accent)}
+  .hero p.lede{font-size:clamp(1.08rem,2.4vw,1.3rem);line-height:1.5;color:var(--text);margin:26px auto 34px;max-width:560px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:1.02rem;padding:15px 30px;border-radius:980px;border:0;cursor:pointer;transition:background .2s ease}
+  .btn-call{background:var(--accent);color:#fff}
+  .btn-call:hover{background:var(--accent-dark)}
+  .rate-line{margin-top:34px;font-size:.9rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+  .rate-line span+span::before{content:"·";margin-right:10px;color:var(--line-dark)}
+  @media(max-width:640px){
+    .rate-line{flex-direction:column;gap:5px}
+    .rate-line span+span::before{content:"";margin-right:0}
+  }
 
   /* Sections */
-  section{padding:68px 0}
-  section.alt{background:var(--mist)}
-  .kicker{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
-  h2{font-size:clamp(1.55rem,3.6vw,2.15rem);font-weight:800;margin-bottom:12px}
-  .sub{max-width:640px;color:var(--text);margin-bottom:34px}
+  section{padding:96px 0}
+  section.alt{background:var(--soft)}
+  .kicker{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h2{font-size:clamp(1.85rem,4vw,2.55rem);margin-bottom:14px}
+  .sub{max-width:620px;color:var(--text);font-size:1.06rem;margin-bottom:44px}
 
-  /* Math band */
-  .math{background:var(--green-soft);border:1px solid #cfe7d8;border-radius:var(--radius);padding:28px;display:grid;gap:6px}
-  .math .big{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:800;color:var(--ink);letter-spacing:-.01em}
-  .math .big em{font-style:normal;color:var(--green)}
-  .math p{font-size:.95rem;max-width:640px}
+  /* Example */
+  .example{text-align:center;max-width:780px;margin:0 auto}
+  .example .big{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+  .example .big em{font-style:normal;color:var(--accent)}
+  .example-rows{max-width:460px;margin:44px auto 0;text-align:left}
+  .example-rows .erow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:1rem}
+  .example-rows .erow b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .example-rows .erow.total{font-weight:700;color:var(--ink)}
+  .example-rows .erow.total b{color:var(--accent)}
+  .example-note{max-width:600px;margin:36px auto 0;font-size:.95rem;color:var(--muted)}
 
   /* Services */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:0 2px 10px rgba(10,37,64,.04)}
-  .card .ic{width:44px;height:44px;border-radius:11px;background:var(--mist);display:grid;place-items:center;margin-bottom:14px}
-  .card .ic svg{width:23px;height:23px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .card h3{font-size:1.06rem;font-weight:700;margin-bottom:8px}
-  .card p{font-size:.94rem;color:#2f4359}
-  .card .spec{margin-top:12px;font-size:.85rem;font-weight:700;color:var(--green)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .svc{padding:30px 0 34px;border-top:1px solid var(--line-dark)}
+  .svc .ic{margin-bottom:16px;color:var(--ink)}
+  .svc .ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .svc h3{font-size:1.18rem;font-weight:600;letter-spacing:-.015em;margin-bottom:9px}
+  .svc p{font-size:.99rem;color:var(--text);max-width:420px}
+  .svc .spec{margin-top:13px;font-size:.88rem;font-weight:600;color:var(--accent)}
 
   /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
-  .step .num{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
-  .step h3{font-size:1.05rem;margin-bottom:7px}
-  .step p{font-size:.94rem;color:#2f4359}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr;gap:34px}}
+  .step .num{font-size:2.1rem;font-weight:600;color:var(--accent);letter-spacing:-.02em;line-height:1;margin-bottom:14px}
+  .step h3{font-size:1.12rem;font-weight:600;margin-bottom:8px}
+  .step p{font-size:.98rem;color:var(--text)}
 
   /* Who */
-  .who{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   @media(max-width:760px){.who{grid-template-columns:1fr}}
   .chips{display:flex;flex-wrap:wrap;gap:9px}
-  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.88rem;font-weight:600;color:var(--ink)}
+  .chip{background:#fff;border-radius:980px;padding:8px 16px;font-size:.9rem;font-weight:500;color:var(--ink)}
   .towns{list-style:none}
-  .towns li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink);display:flex;justify-content:space-between}
-  .towns li span{color:var(--muted);font-weight:500;font-size:.88rem}
+  .towns li{padding:11px 0;border-bottom:1px solid var(--line-dark);font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+  .towns li:first-child{padding-top:2px}
+  .towns li span{color:var(--muted);font-weight:400;font-size:.9rem;text-align:right}
 
   /* Contact */
-  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:start}
-  @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
-  .contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 28px}
-  .contact-card h3{font-size:1.2rem;margin-bottom:6px}
-  .contact-card>p{font-size:.93rem;margin-bottom:20px}
-  label{display:block;font-size:.84rem;font-weight:700;color:var(--ink);margin:16px 0 6px}
-  label:first-of-type{margin-top:0}
-  input,select,textarea{width:100%;font:inherit;font-size:.96rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;appearance:none}
-  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px rgba(23,114,69,.15)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:44px}}
+  .call-block .lbl{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .call-block .num{display:block;font-size:clamp(1.7rem,4.5vw,2.2rem);font-weight:700;color:var(--ink);letter-spacing:-.02em;margin:6px 0 8px}
+  .call-block p{color:var(--text);font-size:.97rem;max-width:340px}
+  .assure{list-style:none;margin-top:30px}
+  .assure li{padding:11px 0 11px 27px;position:relative;font-size:.97rem;border-top:1px solid var(--line)}
+  .assure li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .contact-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 30px}
+  .contact-card h3{font-size:1.25rem;font-weight:600;margin-bottom:6px}
+  .contact-card>p{font-size:.95rem;color:var(--muted);margin-bottom:8px}
+  label{display:block;font-size:.86rem;font-weight:600;color:var(--ink);margin:18px 0 7px}
+  label:first-of-type{margin-top:14px}
+  input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line-dark);border-radius:12px;padding:13px 14px;appearance:none;-webkit-appearance:none}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(15,90,52,.12)}
   textarea{resize:vertical;min-height:84px}
-  .submit{width:100%;margin-top:22px;background:var(--green);color:#fff;font-size:1.02rem;justify-content:center}
-  .submit:hover{background:var(--green-dark)}
-  .fineprint{font-size:.8rem;color:var(--muted);margin-top:14px;text-align:center}
-  .sent-banner{display:none;background:var(--green-soft);border:1px solid #bfe0cd;color:var(--green-dark);border-radius:12px;padding:16px 18px;font-weight:600;margin-bottom:20px}
+  .submit{width:100%;margin-top:24px;background:var(--accent);color:#fff;font-size:1.02rem;justify-content:center;padding:15px 30px}
+  .submit:hover{background:var(--accent-dark)}
+  .fineprint{font-size:.82rem;color:var(--muted);margin-top:15px;text-align:center}
+  .sent-banner{display:none;background:#eef6f1;border:1px solid #cfe3d6;color:var(--accent-dark);border-radius:12px;padding:15px 17px;font-weight:500;font-size:.95rem;margin-bottom:20px}
   .sent-banner.show{display:block}
-  .call-big{display:block;background:var(--ink);color:#fff;border-radius:var(--radius);padding:26px 28px;margin-bottom:18px}
-  .call-big .lbl{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9fb8d2}
-  .call-big .num{font-size:clamp(1.5rem,4.5vw,2rem);font-weight:900;color:#fff;letter-spacing:-.01em;margin-top:4px}
-  .call-big p{color:#c3d4e4;font-size:.92rem;margin-top:6px}
-  .assure{list-style:none}
-  .assure li{padding:9px 0 9px 28px;position:relative;font-size:.95rem}
-  .assure li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
 
   /* Footer */
-  footer{background:var(--ink);color:#aebfd2;padding:44px 0 110px;font-size:.9rem}
-  footer .brand{color:#fff;margin-bottom:10px}
-  footer a{color:#dbe6f2;font-weight:600}
+  footer{background:var(--soft);color:var(--muted);padding:48px 0 118px;font-size:.88rem;border-top:1px solid var(--line)}
+  footer .brand{color:var(--ink);margin-bottom:12px}
+  footer a{color:var(--ink);font-weight:500}
+  footer .fine{margin-top:18px;font-size:.8rem;color:#86868b}
 
   /* Sticky mobile call bar */
-  .sticky-call{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -6px 24px rgba(10,37,64,.12)}
-  .sticky-call a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px 10px;border-radius:11px;font-weight:800;font-size:.98rem}
-  .sticky-call .c1{background:var(--green);color:#fff}
-  .sticky-call .c2{background:var(--mist);color:var(--ink);border:1px solid var(--line)}
-  @media(max-width:760px){.sticky-call{display:flex} .header-call .txt{display:none}}
+  .sticky-call{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(251,251,253,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .sticky-call a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px 10px;border-radius:980px;font-weight:600;font-size:.97rem}
+  .sticky-call .c1{background:var(--accent);color:#fff}
+  .sticky-call .c2{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+  @media(max-width:760px){.sticky-call{display:flex}}
+  @media(max-width:480px){.brand small{display:none} .brand{font-size:.94rem} .header-call{padding:8px 14px;font-size:.87rem} .header-call .num{display:none} .header-call .txt{display:inline}}
 
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-
-  /* Style pass — motion, texture, tactile */
-  .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%;z-index:80}
-  @supports (animation-timeline: scroll()){
-    .progress{animation:prog linear both;animation-timeline:scroll()}
-  }
-  @keyframes prog{to{transform:scaleX(1)}}
+  /* Gentle reveal — applied by JS only, so no-JS stays fully visible */
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
-    .progress{animation:none}
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
   }
-  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;max-width:1080px}
-  @media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:40px}}
-  .receipt-scene{perspective:900px}
-  .receipt{background:#fff;color:var(--text);border-radius:10px 10px 0 0;padding:24px 24px 20px;box-shadow:0 30px 60px rgba(3,16,32,.45),0 4px 14px rgba(3,16,32,.3);position:relative;font-size:.95rem}
-  .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:radial-gradient(circle at 50% 0,transparent 6px,#fff 6.5px);background-size:14px 9px;background-repeat:repeat-x}
-  .receipt-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
-  .receipt-title{font-weight:800;color:var(--ink);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
-  .stamp{border:2px solid var(--green);color:var(--green);font-weight:800;font-size:.68rem;letter-spacing:.14em;padding:3px 8px;border-radius:6px;text-transform:uppercase}
-  .rrow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dotted var(--line)}
-  .rrow b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .rrow.total{border-bottom:0;border-top:2px dashed var(--line);margin-top:6px;padding-top:12px;font-weight:800;color:var(--ink)}
-  .rrow.total b{color:var(--green);font-size:1.18rem}
-  .receipt-note{font-size:.82rem;color:var(--muted);margin-top:12px}
-  .math{background:linear-gradient(150deg,var(--green-dark) 0%,var(--green) 100%);border:0;color:#dcf0e3}
-  .math .big{color:#fff;font-variant-numeric:tabular-nums}
-  .math .big em{color:#bff0d6}
-  .math p{color:#dcf0e3}
-  .card{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
-  .card:hover{transform:translateY(-8px);box-shadow:0 24px 44px rgba(10,37,64,.18);border-color:#9fc9ae}
-  .step{transition:transform .35s cubic-bezier(.22,.9,.28,1.15),box-shadow .35s ease}
-  .step:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(10,37,64,.09)}
-  .btn{transition:transform .15s ease,background .2s ease}
-  .btn:active{transform:scale(.97)}
-  .header-call{transition:background .2s ease,transform .15s ease}
-  .header-call:active{transform:scale(.97)}
-  @media(max-width:480px){.brand small{display:none} .brand{font-size:.93rem;letter-spacing:-.02em} .header-call{padding:9px 14px;font-size:.88rem} .header-call .num{display:none} .header-call .txt{display:inline}}
-
-  /* Polish pass — depth, typography, tactile finish */
-  ::selection{background:#bfe6cf;color:var(--ink)}
-  :focus-visible{outline:2px solid var(--green);outline-offset:2px}
-  .hero{background:linear-gradient(155deg,#0e3157 0%,var(--ink) 46%,var(--ink-2) 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.07)}
-  .hero::before{content:"";position:absolute;left:-190px;bottom:-240px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(43,120,190,.30),transparent 65%);pointer-events:none}
-  .hero h1{letter-spacing:-.03em;line-height:1.07}
-  .eyebrow{display:inline-block;padding:8px 16px;border:1px solid rgba(143,208,171,.45);border-radius:999px;background:rgba(95,213,152,.09);line-height:1.5}
-  .kicker{display:flex;align-items:center;gap:11px}
-  .kicker::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--green);flex:none}
-  h2{letter-spacing:-.025em}
-  .sub{font-size:1.01rem}
-  .btn-call{box-shadow:0 12px 26px rgba(15,90,52,.38)}
-  .btn-call:hover{box-shadow:0 14px 30px rgba(15,90,52,.45)}
-  .receipt{box-shadow:0 30px 60px rgba(3,16,32,.45),0 4px 14px rgba(3,16,32,.3),inset 0 1px 0 #fff;will-change:transform}
-  /* Card/step lift rides the standalone translate property so it never fights GSAP's transform reveals */
-  .card{transition:translate .38s cubic-bezier(.22,.9,.28,1.12),box-shadow .35s ease,border-color .35s ease}
-  .card:hover{transform:none;translate:0 -8px}
-  .step{transition:translate .38s cubic-bezier(.22,.9,.28,1.12),box-shadow .35s ease}
-  .step:hover{transform:none;translate:0 -4px}
-  input,select,textarea{transition:border-color .2s ease,box-shadow .2s ease}
-  .sticky-call{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .sticky-call a{transition:transform .15s ease,background .2s ease}
-  .sticky-call a:active{transform:scale(.97)}
-
-  /* Towns strip */
-  .towns-strip{overflow:hidden;background:var(--mist);border-bottom:1px solid var(--line);padding:15px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .towns-track{display:flex;width:max-content;animation:towns 52s linear infinite}
-  .towns-set{display:flex;align-items:center;flex:none}
-  .towns-set span{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:0 26px;white-space:nowrap}
-  .towns-set i{width:5px;height:5px;border-radius:50%;background:#9fc9ae;flex:none}
-  @keyframes towns{to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){.towns-track{animation:none}}
 </style>
 </head>
 <body>
-<script>document.body.classList.add('js');</script>
-<div class="progress" aria-hidden="true"></div>
+<script>document.documentElement.classList.add('js');</script>
 
 <header>
   <div class="wrap header-in">
     <a class="brand" href="#top" aria-label="Durham Merchant Services — home">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="#eaf3ec" stroke-width="1.7"/><rect x="9.6" y="5.2" width="4.8" height="3.8" rx="1" fill="#5fd598"/><g fill="#eaf3ec"><circle cx="10.2" cy="13" r="1"/><circle cx="13.8" cy="13" r="1"/><circle cx="10.2" cy="16.6" r="1"/><circle cx="13.8" cy="16.6" r="1"/></g></svg></span>
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.6"/><rect x="9.6" y="5.2" width="4.8" height="3.8" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="10.2" cy="13" r="1"/><circle cx="13.8" cy="13" r="1"/><circle cx="10.2" cy="16.6" r="1"/><circle cx="13.8" cy="16.6" r="1"/></g></svg></span>
       <span>Durham Merchant Services<small>Debit machines &amp; POS · Durham Region</small></span>
     </a>
     <a class="header-call" href="tel:+19059245564" aria-label="Call Durham Merchant Services">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       <span class="txt">Call&nbsp;</span><span class="num">(905) 924-5564</span>
     </a>
   </div>
@@ -266,86 +207,64 @@
 
   <!-- HERO -->
   <div class="hero">
-    <div class="wrap hero-in">
-    <div class="hero-copy">
+    <div class="wrap">
       <span class="eyebrow">Debit machines &amp; POS systems for independent shops in Durham Region</span>
       <h1>Paying too much in credit card processing fees?<br>Our rates start at <span class="rate">1.4%.</span></h1>
       <p class="lede">Send us one recent statement. We’ll check it for free, line by line.</p>
-      <div class="cta-row">
-        <a class="btn btn-call" href="tel:+19059245564">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          Call (905) 924-5564
-        </a>
-        <a class="btn btn-ghost" href="#contact">Get my free statement check</a>
-      </div>
-      <div class="hero-points">
+      <a class="btn btn-call" href="tel:+19059245564">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call (905) 924-5564
+      </a>
+      <div class="rate-line">
         <span>1.4–1.5% credit · $0.04 debit · depends on credit score &amp; provider</span>
         <span>Rate set in writing before you sign</span>
         <span>Local, Durham-based</span>
       </div>
     </div>
-    <div class="receipt-scene">
-      <div class="receipt" id="receiptCard">
-        <div class="receipt-head">
-          <span class="receipt-title">Statement check</span>
-          <span class="stamp">Example</span>
-        </div>
-        <div class="rrow"><span>Card sales / month</span><b>$40,000</b></div>
-        <div class="rrow"><span>Fees at 2.2%</span><b>$880</b></div>
-        <div class="rrow"><span>Fees at 1.4%</span><b>$560</b></div>
-        <div class="rrow total"><span>Difference</span><b>$320/mo</b></div>
-        <p class="receipt-note">An example, not a quote. Yours starts with one statement — the check is free.</p>
-      </div>
-    </div>
-  </div>
   </div>
 
-  <!-- TOWNS STRIP -->
-  <div class="towns-strip" aria-hidden="true">
-    <div class="towns-track">
-      <div class="towns-set"><span>Oshawa</span><i></i><span>Whitby</span><i></i><span>Ajax</span><i></i><span>Pickering</span><i></i><span>Clarington</span><i></i></div>
-      <div class="towns-set"><span>Oshawa</span><i></i><span>Whitby</span><i></i><span>Ajax</span><i></i><span>Pickering</span><i></i><span>Clarington</span><i></i></div>
-      <div class="towns-set"><span>Oshawa</span><i></i><span>Whitby</span><i></i><span>Ajax</span><i></i><span>Pickering</span><i></i><span>Clarington</span><i></i></div>
-      <div class="towns-set"><span>Oshawa</span><i></i><span>Whitby</span><i></i><span>Ajax</span><i></i><span>Pickering</span><i></i><span>Clarington</span><i></i></div>
-    </div>
-  </div>
-
-  <!-- MATH -->
-  <section>
+  <!-- EXAMPLE -->
+  <section style="padding-top:24px">
     <div class="wrap">
-      <div class="math reveal">
-        <div class="big">Example: on $40,000 a month in card sales, the gap between 2.2% and 1.4% would be <em>$320 a month</em> — $3,840 a year.</div>
-        <p>Your own number depends on your current rate and how much you process — nobody can promise it sight unseen. The free statement check shows you your real rate and your real saving, in plain numbers, before you decide anything.</p>
+      <div class="example reveal">
+        <div class="big">On $40,000 a month in card sales, the gap between 2.2% and 1.4% would be <em>$320 a month</em> — $3,840 a year.</div>
+        <div class="example-rows">
+          <div class="erow"><span>Card sales / month</span><b>$40,000</b></div>
+          <div class="erow"><span>Fees at 2.2%</span><b>$880</b></div>
+          <div class="erow"><span>Fees at 1.4%</span><b>$560</b></div>
+          <div class="erow total"><span>Difference</span><b>$320/mo</b></div>
+        </div>
+        <p class="example-note">An example, not a quote. Your own number depends on your current rate and how much you process — nobody can promise it sight unseen. The free statement check shows you your real rate and your real saving, in plain numbers, before you decide anything.</p>
       </div>
     </div>
   </section>
 
   <!-- SERVICES -->
-  <section class="alt" style="padding-top:56px">
+  <section class="alt">
     <div class="wrap">
       <div class="kicker">What we set up</div>
       <h2>Your debit machine, POS, internet and phones</h2>
       <p class="sub">One local contact for the debit machine on your counter, the internet behind it, and the phones on your wall — priced for independent shops, not chains.</p>
       <div class="grid">
-        <div class="card reveal">
+        <div class="svc reveal">
           <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
           <h3>Debit Machines, Card Machines &amp; POS Systems</h3>
           <p>Clover POS first, plus Square terminals, Moneris, Elavon and Global Payments. Countertop debit machines, mobile card machines and full POS systems.</p>
           <div class="spec">1.4–1.5% credit · $0.04 debit · rate depends on your credit score and provider · set in writing</div>
         </div>
-        <div class="card reveal">
+        <div class="svc reveal">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg></div>
           <h3>Business Internet</h3>
           <p>Internet sized for your shop — terminals, POS, cameras, guest Wi-Fi. No paying for speed you’ll never use.</p>
           <div class="spec">Priced per location, no oversell</div>
         </div>
-        <div class="card reveal">
+        <div class="svc reveal">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
           <h3>Business Phone &amp; VoIP</h3>
           <p>VoIP phone lines for the shop. Keep your number, add lines as you grow.</p>
           <div class="spec">Lines from 3 providers · keep your existing number</div>
         </div>
-        <div class="card reveal">
+        <div class="svc reveal">
           <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
           <h3>Business Mobile Lines</h3>
           <p>Business mobile lines for you and your staff — delivery phones, drivers, second locations — from Bell, Rogers and Telus.</p>
@@ -416,13 +335,13 @@
       <h2>Two minutes. No obligation.</h2>
       <p class="sub">Call, or leave your details. We’ll get back to you — and the free statement check is yours if you want it.</p>
       <div class="contact-grid">
-        <div>
-          <a class="call-big reveal" href="tel:+19059245564">
+        <div class="reveal">
+          <div class="call-block">
             <div class="lbl">Call or text</div>
-            <div class="num">(905) 924-5564</div>
+            <a class="num" href="tel:+19059245564">(905) 924-5564</a>
             <p>Mon–Sat, daytime and early evening. If we miss you, we call back the same day.</p>
-          </a>
-          <ul class="assure reveal">
+          </div>
+          <ul class="assure">
             <li>Free statement check — no fee, ever</li>
             <li>Your real rate, shown in plain numbers</li>
             <li>Your rate set in writing before you sign anything</li>
@@ -467,10 +386,10 @@
 
 <footer>
   <div class="wrap">
-    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="#eaf3ec" stroke-width="1.7"/><rect x="9.6" y="5.2" width="4.8" height="3.8" rx="1" fill="#5fd598"/><g fill="#eaf3ec"><circle cx="10.2" cy="13" r="1"/><circle cx="13.8" cy="13" r="1"/><circle cx="10.2" cy="16.6" r="1"/><circle cx="13.8" cy="16.6" r="1"/></g></svg></span><span>Durham Merchant Services</span></div>
+    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.6"/><rect x="9.6" y="5.2" width="4.8" height="3.8" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="10.2" cy="13" r="1"/><circle cx="13.8" cy="13" r="1"/><circle cx="10.2" cy="16.6" r="1"/><circle cx="13.8" cy="16.6" r="1"/></g></svg></span><span>Durham Merchant Services</span></div>
     <p>Debit machines, POS systems, business internet, phone and mobile for independent businesses across Durham Region — a local Moneris alternative. Oshawa · Whitby · Ajax · Pickering · Clarington.</p>
     <p style="margin-top:12px">Call <a href="tel:+19059245564">(905) 924-5564</a> · Email <a href="mailto:meetgoswami0707@gmail.com">meetgoswami0707@gmail.com</a></p>
-    <p style="margin-top:16px;color:#7e93ab;font-size:.82rem">Rates shown are for qualified businesses on approved processing agreements; your free statement check confirms the exact rate for your business before anything is signed.</p>
+    <p class="fine">Rates shown are for qualified businesses on approved processing agreements; your free statement check confirms the exact rate for your business before anything is signed.</p>
   </div>
 </footer>
 
@@ -479,123 +398,22 @@
   <a class="c2" href="#contact">Free statement check</a>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
   if (new URLSearchParams(location.search).get('sent') === '1') {
     document.getElementById('sentBanner').classList.add('show');
   }
   (function(){
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !window.gsap) return; /* No GSAP (or reduced motion): page stays in its fully visible static state. */
-    var hasST = !!window.ScrollTrigger;
-    if (hasST) gsap.registerPlugin(ScrollTrigger);
-
-    /* Count-up prep: wrap $ figures in spans so they can animate. Text content is unchanged. */
-    function wrapMoney(root){
-      if (!root) return [];
-      var spans = [];
-      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: function(n){ return /\$[\d,]+/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }
-      });
-      var nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(function(node){
-        var frag = document.createDocumentFragment();
-        node.nodeValue.split(/(\$[\d,]+)/).forEach(function(part){
-          if (/^\$[\d,]+$/.test(part)) {
-            var s = document.createElement('span');
-            s.className = 'count';
-            s.setAttribute('data-val', part.slice(1).replace(/,/g, ''));
-            s.textContent = part;
-            frag.appendChild(s); spans.push(s);
-          } else if (part) {
-            frag.appendChild(document.createTextNode(part));
-          }
-        });
-        node.parentNode.replaceChild(frag, node);
-      });
-      return spans;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+      return;
     }
-    function countUp(spans){
-      spans.forEach(function(s, i){
-        var target = parseInt(s.getAttribute('data-val'), 10);
-        var obj = {v: 0};
-        gsap.to(obj, {v: target, duration: 1.15, delay: i * 0.09, ease: 'power2.out',
-          onUpdate: function(){ s.textContent = '$' + Math.round(obj.v).toLocaleString('en-CA'); },
-          onComplete: function(){ s.textContent = '$' + target.toLocaleString('en-CA'); }});
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }
-    var receiptNums = wrapMoney(document.getElementById('receiptCard'));
-    var mathNums = wrapMoney(document.querySelector('.math .big'));
-
-    /* Hero intro: headline lines build in behind masks, created here so the no-JS state is untouched. */
-    var h1 = document.querySelector('.hero h1');
-    if (h1) {
-      var lines = [[]];
-      Array.prototype.slice.call(h1.childNodes).forEach(function(n){
-        if (n.nodeName === 'BR') lines.push([]);
-        else lines[lines.length - 1].push(n);
-      });
-      h1.innerHTML = '';
-      lines.forEach(function(nodes){
-        var mask = document.createElement('span');
-        mask.style.cssText = 'display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em';
-        var inner = document.createElement('span');
-        inner.className = 'h1-line';
-        inner.style.display = 'block';
-        nodes.forEach(function(n){ inner.appendChild(n); });
-        mask.appendChild(inner);
-        h1.appendChild(mask);
-      });
-    }
-    var tl = gsap.timeline({defaults: {ease: 'power3.out'}});
-    tl.from('.eyebrow', {y: 14, opacity: 0, duration: .55})
-      .from('.h1-line', {yPercent: 112, duration: .85, stagger: .13}, '-=.25')
-      .from('.hero p.lede', {y: 16, opacity: 0, duration: .6}, '-=.45')
-      .from('.cta-row', {y: 16, opacity: 0, duration: .6}, '-=.4')
-      .from('.hero-points span', {y: 10, opacity: 0, duration: .45, stagger: .07}, '-=.35')
-      .from('#receiptCard', {y: 38, opacity: 0, rotation: 1.6, duration: .9}, '-=.7')
-      .add(function(){ countUp(receiptNums); }, '-=.35');
-
-    /* Scroll reveals — initial states are set here, in JS only, so a failed CDN leaves everything visible. */
-    if (hasST) {
-      try {
-        gsap.set('.reveal', {opacity: 0, y: 26});
-        ScrollTrigger.batch('.reveal', {
-          start: 'top 90%',
-          onEnter: function(batch){
-            gsap.to(batch, {opacity: 1, y: 0, duration: .7, stagger: .09, ease: 'power3.out', clearProps: 'transform', overwrite: true});
-          }
-        });
-        if (mathNums.length) {
-          ScrollTrigger.create({
-            trigger: '.math', start: 'top 85%', once: true,
-            onEnter: function(){ countUp(mathNums); }
-          });
-        }
-      } catch (err) {
-        gsap.set('.reveal', {opacity: 1, y: 0, clearProps: 'all'});
-      }
-    }
-
-    /* Receipt tilt: follows the pointer on desktop, settles back with a spring. */
-    var scene = document.querySelector('.receipt-scene');
-    var card = document.getElementById('receiptCard');
-    if (scene && card && window.matchMedia('(pointer:fine)').matches) {
-      gsap.set(card, {transformPerspective: 900});
-      var rX = gsap.quickTo(card, 'rotationX', {duration: .6, ease: 'power3'});
-      var rY = gsap.quickTo(card, 'rotationY', {duration: .6, ease: 'power3'});
-      scene.addEventListener('pointermove', function(e){
-        var r = scene.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - .5;
-        var py = (e.clientY - r.top) / r.height - .5;
-        rY(px * 10); rX(-py * 8);
-      });
-      scene.addEventListener('pointerleave', function(){
-        gsap.to(card, {rotationX: 0, rotationY: 0, duration: 1.1, ease: 'elastic.out(1,0.45)'});
-      });
-    }
+    }, {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   })();
 </script>
 </body>
