@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://durhammerchant.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,138 +48,156 @@
 </script>
 <style>
   :root{
-    --bg:#fbfbfd;
-    --ink:#1d1d1f;
-    --text:#333336;
-    --muted:#6e6e73;
-    --line:#e3e3e8;
-    --line-dark:#d2d2d7;
-    --accent:#0f5a34;
-    --accent-dark:#0a4527;
-    --soft:#f5f5f7;
+    --navy:#0a1628;
+    --navy-deep:#060d18;
+    --navy-panel:#0e1e38;
+    --navy-line:rgba(201,164,92,.28);
+    --ivory:#f7f2e7;
+    --ivory-soft:#efe8d8;
+    --ivory-dim:rgba(247,242,231,.72);
+    --ivory-faint:rgba(247,242,231,.52);
+    --gold:#c9a45c;
+    --gold-bright:#e6cd8f;
+    --gold-deep:#a9853e;
+    --ink:#16222f;
+    --ink-soft:#3d4a57;
+    --ink-mute:#6d7680;
+    --rule:rgba(22,34,47,.16);
+    --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{overflow-x:hidden}
   img,svg{max-width:100%}
   html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  h1,h2,h3{color:var(--ink);font-weight:700;line-height:1.12;letter-spacing:-.022em}
-  a{color:var(--accent);text-decoration:none}
-  .wrap{max-width:1024px;margin:0 auto;padding:0 22px}
-  ::selection{background:#cfe7d8;color:var(--ink)}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2{font-family:var(--serif);font-weight:600;line-height:1.14}
+  a{color:var(--gold-deep);text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  ::selection{background:var(--gold);color:var(--navy-deep)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:1rem;letter-spacing:-.01em}
-  .brand .mark{display:grid;place-items:center;flex:none;color:var(--accent)}
-  .brand .mark svg{width:24px;height:24px}
-  .brand small{display:block;font-weight:500;color:var(--muted);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;margin-top:1px}
-  .header-call{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;font-weight:600;font-size:.9rem;padding:9px 17px;border-radius:980px;white-space:nowrap;transition:background .2s ease}
-  .header-call:hover{background:var(--accent-dark)}
+  header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid var(--navy-line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ivory)}
+  .brand .mark{display:grid;place-items:center;flex:none;color:var(--gold)}
+  .brand .mark svg{width:25px;height:25px}
+  .brand .name{font-family:var(--serif);font-weight:600;font-size:1.13rem;letter-spacing:.01em;line-height:1.15}
+  .brand small{display:block;font-family:var(--sans);font-weight:500;color:var(--ivory-faint);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;margin-top:3px}
+  .header-call{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);color:var(--gold-bright);font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:980px;white-space:nowrap;transition:background .25s ease,color .25s ease}
+  .header-call:hover{background:var(--gold);color:var(--navy)}
   .header-call svg{flex:none}
 
   /* Hero */
-  .hero{text-align:center;padding:104px 0 92px}
-  .eyebrow{display:block;color:var(--accent);font-size:.95rem;font-weight:600;margin-bottom:20px}
-  .hero h1{font-size:clamp(2.35rem,6vw,3.9rem);line-height:1.07;letter-spacing:-.028em;max-width:820px;margin:0 auto}
-  .hero h1 .rate{color:var(--accent)}
-  .hero p.lede{font-size:clamp(1.08rem,2.4vw,1.3rem);line-height:1.5;color:var(--text);margin:26px auto 34px;max-width:560px}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:1.02rem;padding:15px 30px;border-radius:980px;border:0;cursor:pointer;transition:background .2s ease}
-  .btn-call{background:var(--accent);color:#fff}
-  .btn-call:hover{background:var(--accent-dark)}
-  .rate-line{margin-top:34px;font-size:.9rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
-  .rate-line span+span::before{content:"·";margin-right:10px;color:var(--line-dark)}
+  .hero{background:var(--navy);color:var(--ivory);text-align:center;padding:110px 0 96px;position:relative}
+  .hero::after{content:"";position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:56px;height:1px;background:var(--gold);opacity:.85}
+  .eyebrow{display:block;color:var(--gold-bright);font-size:.74rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin-bottom:30px}
+  .hero h1{font-size:clamp(2.5rem,6.4vw,4.15rem);font-weight:500;line-height:1.13;letter-spacing:.002em;max-width:840px;margin:0 auto;color:var(--ivory)}
+  .hero h1 .rate{color:var(--gold-bright);font-style:italic;font-weight:600;white-space:nowrap}
+  .hero p.lede{font-size:clamp(1.08rem,2.4vw,1.28rem);line-height:1.55;color:var(--ivory-dim);margin:30px auto 40px;max-width:540px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:1.02rem;padding:16px 34px;border-radius:980px;border:0;cursor:pointer;letter-spacing:.01em;transition:background .25s ease,color .25s ease}
+  .btn-call{background:var(--gold);color:var(--navy-deep)}
+  .btn-call:hover{background:var(--gold-bright)}
+  .rate-line{margin-top:38px;font-size:.86rem;letter-spacing:.04em;color:var(--ivory-faint);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px}
+  .rate-line span+span::before{content:"·";margin-right:12px;color:var(--gold)}
   @media(max-width:640px){
+    .hero{padding:76px 0 84px}
     .rate-line{flex-direction:column;gap:5px}
     .rate-line span+span::before{content:"";margin-right:0}
   }
 
   /* Sections */
-  section{padding:96px 0}
-  section.alt{background:var(--soft)}
-  .kicker{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-  h2{font-size:clamp(1.85rem,4vw,2.55rem);margin-bottom:14px}
-  .sub{max-width:620px;color:var(--text);font-size:1.06rem;margin-bottom:44px}
+  section{padding:100px 0}
+  section.navy{background:var(--navy);color:var(--ivory)}
+  .kicker{font-size:.74rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:18px}
+  .navy .kicker{color:var(--gold-bright)}
+  h2{font-size:clamp(2rem,4.4vw,2.9rem);font-weight:500;color:var(--ink);margin-bottom:16px;line-height:1.16}
+  .navy h2{color:var(--ivory)}
+  .sub{max-width:620px;color:var(--ink-soft);font-size:1.06rem;margin-bottom:52px}
+  .navy .sub{color:var(--ivory-dim)}
 
   /* Example */
-  .example{text-align:center;max-width:780px;margin:0 auto}
-  .example .big{font-size:clamp(1.55rem,3.6vw,2.2rem);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
-  .example .big em{font-style:normal;color:var(--accent)}
-  .example-rows{max-width:460px;margin:44px auto 0;text-align:left}
-  .example-rows .erow{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:1rem}
-  .example-rows .erow b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .example-rows .erow.total{font-weight:700;color:var(--ink)}
-  .example-rows .erow.total b{color:var(--accent)}
-  .example-note{max-width:600px;margin:36px auto 0;font-size:.95rem;color:var(--muted)}
+  .example{text-align:center;max-width:800px;margin:0 auto}
+  .example .big{font-family:var(--serif);font-size:clamp(1.65rem,3.9vw,2.45rem);font-weight:500;color:var(--ink);line-height:1.34}
+  .example .big em{font-style:italic;font-weight:600;color:var(--gold-deep)}
+  .example-rows{max-width:480px;margin:52px auto 0;text-align:left;border-bottom:1px solid var(--rule)}
+  .example-rows .erow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 2px;border-top:1px solid var(--rule);font-size:1rem;color:var(--ink-soft)}
+  .example-rows .erow b{font-family:var(--serif);font-size:1.22rem;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .example-rows .erow.total{color:var(--ink);font-weight:600}
+  .example-rows .erow.total b{color:var(--gold-deep);font-size:1.4rem}
+  .example-note{max-width:620px;margin:40px auto 0;font-size:.95rem;color:var(--ink-mute);line-height:1.7}
 
   /* Services */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
   @media(max-width:760px){.grid{grid-template-columns:1fr}}
-  .svc{padding:30px 0 34px;border-top:1px solid var(--line-dark)}
-  .svc .ic{margin-bottom:16px;color:var(--ink)}
-  .svc .ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
-  .svc h3{font-size:1.18rem;font-weight:600;letter-spacing:-.015em;margin-bottom:9px}
-  .svc p{font-size:.99rem;color:var(--text);max-width:420px}
-  .svc .spec{margin-top:13px;font-size:.88rem;font-weight:600;color:var(--accent)}
+  .svc{padding:34px 0 40px;border-top:1px solid var(--navy-line)}
+  .svc .ic{margin-bottom:18px;color:var(--gold)}
+  .svc .ic svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .svc h3{font-family:var(--serif);font-size:1.38rem;font-weight:600;color:var(--ivory);line-height:1.25;margin-bottom:10px}
+  .svc p{font-size:.99rem;color:var(--ivory-dim);max-width:430px}
+  .svc .spec{margin-top:15px;font-size:.8rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-bright)}
 
   /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
-  @media(max-width:760px){.steps{grid-template-columns:1fr;gap:34px}}
-  .step .num{font-size:2.1rem;font-weight:600;color:var(--accent);letter-spacing:-.02em;line-height:1;margin-bottom:14px}
-  .step h3{font-size:1.12rem;font-weight:600;margin-bottom:8px}
-  .step p{font-size:.98rem;color:var(--text)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr;gap:38px}}
+  .step .num{font-family:var(--serif);font-style:italic;font-size:3rem;font-weight:500;color:var(--gold-deep);line-height:1;margin-bottom:16px}
+  .step h3{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--ink);margin-bottom:9px}
+  .step p{font-size:.98rem;color:var(--ink-soft)}
 
   /* Who */
-  .who{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .who-sec{background:var(--ivory-soft)}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
   @media(max-width:760px){.who{grid-template-columns:1fr}}
   .chips{display:flex;flex-wrap:wrap;gap:9px}
-  .chip{background:#fff;border-radius:980px;padding:8px 16px;font-size:.9rem;font-weight:500;color:var(--ink)}
+  .chip{border:1px solid rgba(22,34,47,.35);border-radius:980px;padding:8px 17px;font-size:.9rem;font-weight:500;color:var(--ink)}
   .towns{list-style:none}
-  .towns li{padding:11px 0;border-bottom:1px solid var(--line-dark);font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+  .towns li{padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
   .towns li:first-child{padding-top:2px}
-  .towns li span{color:var(--muted);font-weight:400;font-size:.9rem;text-align:right}
+  .towns li span{font-family:var(--sans);color:var(--ink-mute);font-weight:400;font-size:.88rem;text-align:right}
 
   /* Contact */
-  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
-  @media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:44px}}
-  .call-block .lbl{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .call-block .num{display:block;font-size:clamp(1.7rem,4.5vw,2.2rem);font-weight:700;color:var(--ink);letter-spacing:-.02em;margin:6px 0 8px}
-  .call-block p{color:var(--text);font-size:.97rem;max-width:340px}
-  .assure{list-style:none;margin-top:30px}
-  .assure li{padding:11px 0 11px 27px;position:relative;font-size:.97rem;border-top:1px solid var(--line)}
-  .assure li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-  .contact-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 30px}
-  .contact-card h3{font-size:1.25rem;font-weight:600;margin-bottom:6px}
-  .contact-card>p{font-size:.95rem;color:var(--muted);margin-bottom:8px}
-  label{display:block;font-size:.86rem;font-weight:600;color:var(--ink);margin:18px 0 7px}
-  label:first-of-type{margin-top:14px}
-  input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line-dark);border-radius:12px;padding:13px 14px;appearance:none;-webkit-appearance:none}
-  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(15,90,52,.12)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:60px;align-items:start}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:46px}}
+  .call-block .lbl{font-size:.74rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-bright)}
+  .call-block .num{display:block;font-family:var(--serif);font-size:clamp(1.9rem,4.8vw,2.5rem);font-weight:600;color:var(--ivory);margin:10px 0 10px}
+  .call-block p{color:var(--ivory-dim);font-size:.97rem;max-width:340px}
+  .assure{list-style:none;margin-top:34px}
+  .assure li{padding:12px 0 12px 28px;position:relative;font-size:.97rem;color:var(--ivory-dim);border-top:1px solid var(--navy-line)}
+  .assure li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .contact-card{background:var(--navy-panel);border:1px solid var(--navy-line);border-radius:6px;padding:38px 34px}
+  .contact-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--ivory);margin-bottom:7px}
+  .contact-card>p{font-size:.95rem;color:var(--ivory-faint);margin-bottom:8px}
+  label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright);margin:20px 0 8px}
+  label:first-of-type{margin-top:16px}
+  input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ivory);background:rgba(247,242,231,.05);border:1px solid rgba(247,242,231,.28);border-radius:4px;padding:13px 14px;appearance:none;-webkit-appearance:none}
+  input::placeholder,textarea::placeholder{color:var(--ivory-faint)}
+  select option{color:var(--ink);background:var(--ivory)}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.22)}
   textarea{resize:vertical;min-height:84px}
-  .submit{width:100%;margin-top:24px;background:var(--accent);color:#fff;font-size:1.02rem;justify-content:center;padding:15px 30px}
-  .submit:hover{background:var(--accent-dark)}
-  .fineprint{font-size:.82rem;color:var(--muted);margin-top:15px;text-align:center}
-  .sent-banner{display:none;background:#eef6f1;border:1px solid #cfe3d6;color:var(--accent-dark);border-radius:12px;padding:15px 17px;font-weight:500;font-size:.95rem;margin-bottom:20px}
+  .submit{width:100%;margin-top:26px;background:var(--gold);color:var(--navy-deep);font-size:1.02rem;justify-content:center;padding:16px 30px}
+  .submit:hover{background:var(--gold-bright)}
+  .fineprint{font-size:.82rem;color:var(--ivory-faint);margin-top:16px;text-align:center}
+  .sent-banner{display:none;background:rgba(201,164,92,.14);border:1px solid var(--gold);color:var(--ivory);border-radius:4px;padding:15px 17px;font-weight:500;font-size:.95rem;margin-bottom:22px}
+  .sent-banner a{color:var(--gold-bright)}
   .sent-banner.show{display:block}
 
   /* Footer */
-  footer{background:var(--soft);color:var(--muted);padding:48px 0 118px;font-size:.88rem;border-top:1px solid var(--line)}
-  footer .brand{color:var(--ink);margin-bottom:12px}
-  footer a{color:var(--ink);font-weight:500}
-  footer .fine{margin-top:18px;font-size:.8rem;color:#86868b}
+  footer{background:var(--navy-deep);color:var(--ivory-faint);padding:54px 0 124px;font-size:.9rem;border-top:1px solid var(--navy-line)}
+  footer .brand{margin-bottom:14px}
+  footer a{color:var(--gold-bright);font-weight:500}
+  footer .fine{margin-top:20px;font-size:.8rem;color:rgba(247,242,231,.38)}
 
   /* Sticky mobile call bar */
-  .sticky-call{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(251,251,253,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .sticky-call{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(6,13,24,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--navy-line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px}
   .sticky-call a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:13px 10px;border-radius:980px;font-weight:600;font-size:.97rem}
-  .sticky-call .c1{background:var(--accent);color:#fff}
-  .sticky-call .c2{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+  .sticky-call .c1{background:var(--gold);color:var(--navy-deep)}
+  .sticky-call .c2{background:transparent;color:var(--ivory);border:1px solid rgba(247,242,231,.4)}
   @media(max-width:760px){.sticky-call{display:flex}}
-  @media(max-width:480px){.brand small{display:none} .brand{font-size:.94rem} .header-call{padding:8px 14px;font-size:.87rem} .header-call .num{display:none} .header-call .txt{display:inline}}
+  @media(max-width:480px){.brand small{display:none} .brand .name{font-size:1.02rem} .header-call{padding:8px 14px;font-size:.87rem} .header-call .num{display:none} .header-call .txt{display:inline}}
 
   /* Gentle reveal — applied by JS only, so no-JS stays fully visible */
-  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
   .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -194,7 +212,7 @@
   <div class="wrap header-in">
     <a class="brand" href="#top" aria-label="Durham Merchant Services — home">
       <span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.6"/><rect x="9.6" y="5.2" width="4.8" height="3.8" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="10.2" cy="13" r="1"/><circle cx="13.8" cy="13" r="1"/><circle cx="10.2" cy="16.6" r="1"/><circle cx="13.8" cy="16.6" r="1"/></g></svg></span>
-      <span>Durham Merchant Services<small>Debit machines &amp; POS · Durham Region</small></span>
+      <span><span class="name">Durham Merchant Services</span><small>Debit machines &amp; POS · Durham Region</small></span>
     </a>
     <a class="header-call" href="tel:+19059245564" aria-label="Call Durham Merchant Services">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -224,7 +242,7 @@
   </div>
 
   <!-- EXAMPLE -->
-  <section style="padding-top:24px">
+  <section style="padding-top:88px">
     <div class="wrap">
       <div class="example reveal">
         <div class="big">On $40,000 a month in card sales, the gap between 2.2% and 1.4% would be <em>$320 a month</em> — $3,840 a year.</div>
@@ -240,7 +258,7 @@
   </section>
 
   <!-- SERVICES -->
-  <section class="alt">
+  <section class="navy">
     <div class="wrap">
       <div class="kicker">What we set up</div>
       <h2>Your debit machine, POS, internet and phones</h2>
@@ -301,7 +319,7 @@
   </section>
 
   <!-- WHO IT'S FOR -->
-  <section class="alt">
+  <section class="who-sec">
     <div class="wrap">
       <div class="kicker">Who it’s for</div>
       <h2>Built for independent shops</h2>
@@ -329,7 +347,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section class="navy" id="contact">
     <div class="wrap">
       <div class="kicker">Get your free check</div>
       <h2>Two minutes. No obligation.</h2>
@@ -372,7 +390,7 @@
               <option>Business mobile lines</option>
               <option>Not sure — check everything</option>
             </select>
-            <label for="f-msg">Message <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+            <label for="f-msg">Message <span style="color:var(--ivory-faint);font-weight:500;letter-spacing:0;text-transform:none">(optional)</span></label>
             <textarea id="f-msg" name="Message" placeholder="e.g. Two terminals, paying about 2.3% right now…"></textarea>
             <button class="btn submit" type="submit">Send — it’s free</button>
             <p class="fineprint">No spam, no lists. Your details go to one local inbox and nowhere else.</p>
@@ -386,7 +404,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.6"/><rect x="9.6" y="5.2" width="4.8" height="3.8" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="10.2" cy="13" r="1"/><circle cx="13.8" cy="13" r="1"/><circle cx="10.2" cy="16.6" r="1"/><circle cx="13.8" cy="16.6" r="1"/></g></svg></span><span>Durham Merchant Services</span></div>
+    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.6"/><rect x="9.6" y="5.2" width="4.8" height="3.8" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="10.2" cy="13" r="1"/><circle cx="13.8" cy="13" r="1"/><circle cx="10.2" cy="16.6" r="1"/><circle cx="13.8" cy="16.6" r="1"/></g></svg></span><span><span class="name">Durham Merchant Services</span></span></div>
     <p>Debit machines, POS systems, business internet, phone and mobile for independent businesses across Durham Region — a local Moneris alternative. Oshawa · Whitby · Ajax · Pickering · Clarington.</p>
     <p style="margin-top:12px">Call <a href="tel:+19059245564">(905) 924-5564</a> · Email <a href="mailto:meetgoswami0707@gmail.com">meetgoswami0707@gmail.com</a></p>
     <p class="fine">Rates shown are for qualified businesses on approved processing agreements; your free statement check confirms the exact rate for your business before anything is signed.</p>
