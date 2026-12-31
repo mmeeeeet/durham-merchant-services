@@ -367,11 +367,12 @@
         <div class="contact-card reveal">
           <div class="sent-banner" id="sentBanner">Thanks — your message is in. We’ll get back to you shortly. Prefer to talk now? Call <a href="tel:+19059245564">(905) 924-5564</a>.</div>
           <h3>Request a callback</h3>
-          <form action="https://formsubmit.co/meet@telecomm360.com" method="POST">
-            <input type="hidden" name="_subject" value="New lead — Durham Merchant Services website">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://durhammerchant.com/?sent=1#contact">
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="af6cc66f-cf4b-4759-9e0c-b5be6601f4a0">
+            <input type="hidden" name="subject" value="New lead — Durham Merchant Services website">
+            <input type="hidden" name="from_name" value="Durham Merchant Services website">
+            <input type="hidden" name="redirect" value="https://durhammerchant.com/?sent=1#contact">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
             <label for="f-name">Your name</label>
             <input id="f-name" name="Name" type="text" autocomplete="name" required>
             <label for="f-biz">Business name</label>
