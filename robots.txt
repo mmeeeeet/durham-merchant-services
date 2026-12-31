@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /internal-7f3a/
+Disallow: /team/
 Allow: /
 
 Sitemap: https://mmeeeeet.github.io/durham-merchant-services/sitemap.xml
